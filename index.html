@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masterclass — Comment Créer une Offre Irrésistible · Areb Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root {
+  --violet:       #3d0657;
+  --violet-mid:   #540867;
+  --violet-light: #6b1080;
+  --gold:         #C4A93E;
+  --gold-bright:  #e2c55a;
+  --gold-pale:    #f0e0a0;
+  --cream:        #fdf6e8;
+  --dark:         #1a0628;
+  --darker:       #0f0318;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--darker);
+  color: var(--cream);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ════════════════════════════
+   BACKGROUND LAYERS
+════════════════════════════ */
+.bg-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 15% 0%, #4a0870 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 90% 100%, #2a0445 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 50% 50%, #0f0318 40%, #1a0628 100%);
+}
+
+/* Arc doré décoratif comme sur le flyer */
+.bg-arc {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 2px solid rgba(196,169,62,0.35);
+  box-shadow:
+    inset 0 0 60px rgba(196,169,62,0.08),
+    0 0 80px rgba(196,169,62,0.06);
+}
+
+.bg-arc-2 {
+  position: absolute;
+  top: -60px;
+  right: -30px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,169,62,0.15);
+}
+
+/* Particules lumineuses */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,169,62,0.6), transparent);
+  animation: floatParticle linear infinite;
+  pointer-events: none;
+}
+@keyframes floatParticle {
+  0%   { transform: translateY(0) scale(1); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+}
+
+/* Ligne verticale gauche */
+.deco-vline {
+  position: fixed;
+  left: 5%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(196,169,62,0.2) 30%, rgba(196,169,62,0.2) 70%, transparent 100%);
+  z-index: 1;
+}
+
+/* ════════════════════════════
+   PAGE 1 — INSCRIPTION
+════════════════════════════ */
+#page-inscription { position: relative; }
+
+.wrap {
+  position: relative;
+  z-index: 10;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px 80px;
+}
+
+/* ── HEADER ── */
+.site-header {
+  display: flex;
+  justify-content: center;
+  padding: 36px 28px 0;
+  position: relative;
+  z-index: 10;
+  animation: fadeDown 0.7s ease both;
+}
+
+.logo-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-as {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+}
+
+.logo-text {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(253,246,232,0.6);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.logo-text span {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 48px 20px 0;
+  animation: fadeDown 0.7s ease 0.1s both;
+}
+
+.badge-exclusif {
+  display: inline-block;
+  background: linear-gradient(90deg, rgba(196,169,62,0.15), rgba(196,169,62,0.08));
+  border: 1px solid rgba(196,169,62,0.4);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  padding: 7px 24px;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.badge-exclusif::before,
+.badge-exclusif::after {
+  content: '◆';
+  font-size: 6px;
+  margin: 0 10px;
+  opacity: 0.6;
+  vertical-align: middle;
+}
+
+/* TITRE PRINCIPAL */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 7vw, 82px);
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 0;
+  letter-spacing: -1px;
+}
+
+.hero-title .sub-word {
+  font-weight: 400;
+  font-size: 0.75em;
+  display: block;
+  letter-spacing: 0;
+}
+
+/* LE MOT CLEF EN SCRIPT */
+.script-word {
+  display: block;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(64px, 12vw, 130px);
+  font-weight: 400;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #b8960a 0%, #e8c84a 35%, #faeaa0 55%, #e8c84a 75%, #b8960a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 100%;
+  animation: goldShimmer 4s ease-in-out infinite;
+  margin-top: -10px;
+  filter: drop-shadow(0 2px 20px rgba(196,169,62,0.3));
+}
+
+@keyframes goldShimmer {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+.hero-tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(253,246,232,0.65);
+  margin: 28px auto 0;
+  max-width: 560px;
+  line-height: 1.55;
+}
+
+.hero-tagline strong {
+  color: var(--gold-bright);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ── EVENT BAR ── */
+.event-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  margin: 48px auto 56px;
+  max-width: 700px;
+  animation: fadeUp 0.7s ease 0.25s both;
+  flex-wrap: wrap;
+}
+
+.ev-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border: 1px solid rgba(196,169,62,0.22);
+  background: rgba(61,6,87,0.3);
+  backdrop-filter: blur(12px);
+  flex: 1;
+  min-width: 180px;
+}
+
+.ev-item + .ev-item { border-left: none; }
+
+.ev-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,169,62,0.35);
+  background: rgba(196,169,62,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.ev-info { text-align: left; }
+.ev-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(196,169,62,0.6); margin-bottom: 3px; }
+.ev-val   { font-size: 15px; font-weight: 500; color: var(--cream); }
+
+.gratuit-pill {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  color: var(--darker);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ── GRID CONTENT ── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 52px;
+  align-items: start;
+  animation: fadeUp 0.7s ease 0.35s both;
+}
+
+/* ── LEFT ── */
+.col-left {}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.section-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(196,169,62,0.3), transparent);
+}
+
+.intro-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(253,246,232,0.75);
+  margin-bottom: 36px;
+}
+
+.intro-text strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+/* MODULES */
+.modules { display: flex; flex-direction: column; gap: 16px; }
+
+.mod {
+  display: flex;
+  gap: 18px;
+  padding: 22px 24px;
+  border: 1px solid rgba(196,169,62,0.1);
+  background: rgba(61,6,87,0.15);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  cursor: default;
+}
+
+.mod:hover {
+  border-color: rgba(196,169,62,0.32);
+  background: rgba(61,6,87,0.3);
+  transform: translateX(5px);
+}
+
+.mod-num {
+  font-family: 'Great Vibes', cursive;
+  font-size: 44px;
+  line-height: 1;
+  color: rgba(196,169,62,0.2);
+  flex-shrink: 0;
+  width: 36px;
+  padding-top: 2px;
+}
+
+.mod-body {}
+
+.mod-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 7px;
+  line-height: 1.25;
+}
+
+.mod-desc {
+  font-size: 13.5px;
+  color: rgba(253,246,232,0.5);
+  line-height: 1.65;
+}
+
+.mod-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(196,169,62,0.28);
+  padding: 3px 10px;
+}
+
+/* POUR QUI */
+.pour-qui {
+  margin-top: 40px;
+  padding: 26px 28px;
+  border-left: 2px solid var(--gold);
+  background: rgba(196,169,62,0.04);
+}
+
+.pq-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--gold-bright);
+  margin-bottom: 18px;
+}
+
+.pq-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+
+.pq-list li {
+  font-size: 13.5px;
+  color: rgba(253,246,232,0.65);
+  padding-left: 22px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.pq-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 12px;
+  top: 1px;
+}
+
+/* ── RIGHT — FORM CARD ── */
+.col-right {}
+
+.form-card {
+  background: linear-gradient(160deg, rgba(15,3,24,0.92), rgba(30,5,50,0.88));
+  border: 1px solid rgba(196,169,62,0.28);
+  backdrop-filter: blur(24px);
+  padding: 40px 34px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bord supérieur doré */
+.form-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
+}
+
+/* Coin décoratif */
+.form-card::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,169,62,0.1);
+}
+
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.form-title .script-sm {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: 1.5em;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.form-sub {
+  font-size: 13px;
+  color: rgba(253,246,232,0.38);
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.form-group { margin-bottom: 18px; }
+
+label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(196,169,62,0.75);
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  background: rgba(61,6,87,0.2);
+  border: 1px solid rgba(196,169,62,0.2);
+  color: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-size: 14.5px;
+  padding: 13px 16px;
+  outline: none;
+  border-radius: 0;
+  -webkit-appearance: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+input::placeholder { color: rgba(253,246,232,0.18); }
+
+input:focus {
+  border-color: rgba(196,169,62,0.55);
+  background: rgba(61,6,87,0.35);
+  box-shadow: 0 0 0 3px rgba(196,169,62,0.07);
+}
+
+input.error { border-color: rgba(255,100,100,0.5); }
+
+.field-err {
+  font-size: 11.5px;
+  color: #ff8080;
+  margin-top: 5px;
+  display: none;
+}
+
+/* CTA */
+.btn-cta {
+  width: 100%;
+  background: linear-gradient(135deg, #a08820, #c4a93e, #e8cf70, #c4a93e, #a08820);
+  background-size: 300% 100%;
+  color: var(--darker);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  border: none;
+  padding: 17px 28px;
+  cursor: pointer;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: background-position 0.5s, transform 0.2s, box-shadow 0.3s;
+}
+
+.btn-cta:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(196,169,62,0.35);
+}
+
+.btn-cta:active { transform: translateY(0); }
+
+.btn-cta .arrow { margin-left: 10px; transition: transform 0.2s; display: inline-block; }
+.btn-cta:hover .arrow { transform: translateX(4px); }
+
+.form-note {
+  font-size: 11px;
+  color: rgba(253,246,232,0.25);
+  text-align: center;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+.form-note em { color: rgba(196,169,62,0.45); font-style: normal; }
+
+/* URGENCY */
+.urgency-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border: 1px solid rgba(196,169,62,0.14);
+  background: rgba(196,169,62,0.04);
+}
+
+.dot-pulse {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(196,169,62,0.5); opacity: 1; }
+  50%      { box-shadow: 0 0 0 7px rgba(196,169,62,0); opacity: 0.7; }
+}
+
+.urgency-txt { font-size: 12px; color: rgba(253,246,232,0.45); line-height: 1.4; }
+.urgency-txt strong { color: var(--gold-bright); }
+
+/* ════════════════════════════
+   PAGE 2 — CONFIRMATION
+════════════════════════════ */
+#page-confirmation {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  position: relative;
+}
+
+.conf-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 40%, rgba(61,6,87,0.6) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(196,169,62,0.08) 0%, transparent 50%),
+    #0f0318;
+  z-index: 0;
+}
+
+.conf-card {
+  position: relative;
+  z-index: 10;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(15,3,24,0.95), rgba(30,5,50,0.9));
+  border: 1px solid rgba(196,169,62,0.28);
+  padding: 56px 44px;
+  backdrop-filter: blur(20px);
+  animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+  overflow: hidden;
+}
+
+.conf-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.82) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.check-ring {
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle, rgba(196,169,62,0.12), rgba(196,169,62,0.02));
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 32px;
+  font-size: 34px;
+  animation: checkBounce 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.25s both;
+  box-shadow: 0 0 40px rgba(196,169,62,0.15);
+}
+
+@keyframes checkBounce {
+  from { opacity: 0; transform: scale(0); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.conf-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.conf-card h2 .script-conf {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: 1.3em;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  line-height: 1.1;
+}
+
+.conf-sub {
+  font-size: 15px;
+  color: rgba(253,246,232,0.55);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.recap-box {
+  background: rgba(61,6,87,0.2);
+  border: 1px solid rgba(196,169,62,0.15);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.recap-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.r-icon { font-size: 16px; opacity: 0.65; flex-shrink: 0; }
+.r-lbl  { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(196,169,62,0.5); min-width: 60px; }
+.r-val  { color: var(--cream); font-weight: 500; }
+
+.btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  background: linear-gradient(135deg, #1faf5a, #25D366);
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 28px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  margin-bottom: 18px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(37,211,102,0.3);
+}
+
+.btn-wa svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+.conf-note {
+  font-size: 12px;
+  color: rgba(253,246,232,0.28);
+  line-height: 1.6;
+}
+
+.conf-note strong { color: rgba(196,169,62,0.55); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  .content-grid { grid-template-columns: 1fr; gap: 44px; }
+  .col-right { order: -1; }
+  .form-card { padding: 32px 24px; }
+
+  .event-strip { flex-direction: column; max-width: 360px; margin-left: auto; margin-right: auto; }
+  .ev-item { border: 1px solid rgba(196,169,62,0.22) !important; width: 100%; }
+  .ev-item + .ev-item { border-top: none !important; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding-top: 32px; }
+  .conf-card { padding: 40px 22px; }
+  .conf-card h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     PAGE 1 — INSCRIPTION
+════════════════════════════ -->
+<div id="page-inscription" class="page active">
+
+  <div class="bg-wrap">
+    <div class="bg-base"></div>
+    <div class="bg-arc"></div>
+    <div class="bg-arc-2"></div>
+    <!-- Particules -->
+    <div class="particle" style="left:15%;width:3px;height:3px;animation-duration:8s;animation-delay:0s;top:100%;"></div>
+    <div class="particle" style="left:35%;width:2px;height:2px;animation-duration:11s;animation-delay:3s;top:100%;"></div>
+    <div class="particle" style="left:60%;width:4px;height:4px;animation-duration:9s;animation-delay:1.5s;top:100%;"></div>
+    <div class="particle" style="left:80%;width:2px;height:2px;animation-duration:13s;animation-delay:5s;top:100%;"></div>
+    <div class="particle" style="left:50%;width:3px;height:3px;animation-duration:7s;animation-delay:2s;top:100%;"></div>
+  </div>
+  <div class="deco-vline"></div>
+
+  <!-- Logo -->
+  <header class="site-header">
+    <div class="logo-block">
+      <div class="logo-as">AS</div>
+      <div class="logo-text"><span>AREB</span> Solutions</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="badge-exclusif">Masterclass Gratuite</div>
+
+      <h1 class="hero-title">
+        <span class="sub-word" style="font-size:0.6em;letter-spacing:0.05em;opacity:0.75;font-weight:400;">Comment créer une offre</span>
+        <span class="script-word">Irrésistible</span>
+      </h1>
+
+      <p class="hero-tagline">
+        Personne ne dit <strong>NON</strong> à une offre irrésistible...<br>
+        <em>Et si on créait la tienne ?</em>
+      </p>
+    </div>
+
+    <!-- EVENT BAR -->
+    <div class="event-strip">
+      <div class="ev-item">
+        <div class="ev-icon-wrap">📅</div>
+        <div class="ev-info">
+          <div class="ev-label">Date</div>
+          <div class="ev-val">20 Mai 2026</div>
+        </div>
+      </div>
+      <div class="ev-item">
+        <div class="ev-icon-wrap">🕖</div>
+        <div class="ev-info">
+          <div class="ev-label">Heure</div>
+          <div class="ev-val">19H GMT+1</div>
+        </div>
+      </div>
+      <div class="ev-item">
+        <div class="ev-icon-wrap">💻</div>
+        <div class="ev-info">
+          <div class="ev-label">Format</div>
+          <div class="ev-val">Zoom Meetings <span class="gratuit-pill">Gratuit</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="content-grid">
+
+      <!-- LEFT -->
+      <div class="col-left">
+        <div class="section-eyebrow">Ce que tu vas apprendre</div>
+
+        <p class="intro-text">
+          La majorité des entrepreneurs ne vendent pas mal parce qu'ils manquent de visibilité.<br>
+          Ils vendent mal parce que <strong>leur offre n'est pas construite pour convaincre.</strong><br>
+          Dans cette masterclass, on corrige ça — ensemble.
+        </p>
+
+        <div class="modules">
+
+          <div class="mod">
+            <div class="mod-num">1</div>
+            <div class="mod-body">
+              <div class="mod-title">Comprendre les besoins profonds de ta cible</div>
+              <div class="mod-desc">Tu apprendras à aller au-delà de ce que ton client dit vouloir, pour toucher ce qu'il désire vraiment — et construire autour de ça.</div>
+              <span class="mod-tag">Fondation</span>
+            </div>
+          </div>
+
+          <div class="mod">
+            <div class="mod-num">2</div>
+            <div class="mod-body">
+              <div class="mod-title">Proposer une solution unique et désirable</div>
+              <div class="mod-desc">Comment formuler ce que tu fais de façon à ce que ton client se reconnaisse immédiatement et sente que c'est fait pour lui.</div>
+              <span class="mod-tag">Positionnement</span>
+            </div>
+          </div>
+
+          <div class="mod">
+            <div class="mod-num">3</div>
+            <div class="mod-body">
+              <div class="mod-title">Créer une valeur perçue qui justifie ton prix</div>
+              <div class="mod-desc">Prix, structure, garantie, bonus — chaque élément de ton offre a un rôle. Tu repartiras avec un cadre concret pour désarmer les objections.</div>
+              <span class="mod-tag">Architecture</span>
+            </div>
+          </div>
+
+          <div class="mod">
+            <div class="mod-num">4</div>
+            <div class="mod-body">
+              <div class="mod-title">Transformer ta valeur en résultats concrets</div>
+              <div class="mod-desc">Les mots que tu choisis font toute la différence. Tu apprendras à formuler ton offre pour qu'elle déclenche l'action — pas la réflexion.</div>
+              <span class="mod-tag">Copywriting</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pour qui -->
+        <div class="pour-qui">
+          <div class="pq-title">Cette masterclass est pour toi si...</div>
+          <ul class="pq-list">
+            <li>Tu as un vrai savoir-faire mais tu peines à le traduire en une offre claire et désirable</li>
+            <li>Les gens t'écoutent avec intérêt mais ne passent jamais à l'achat</li>
+            <li>Tu baisses tes prix pour convaincre — et ça ne marche toujours pas</li>
+            <li>Tu veux une offre qui te ressemble, pas une copie de quelqu'un d'autre</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT — FORM -->
+      <div class="col-right">
+        <div class="form-card">
+          <div class="form-title">
+            Réserve ta place<br>
+            <span class="script-sm">gratuitement</span>
+          </div>
+          <div class="form-sub">Places limitées · Inscription obligatoire</div>
+
+          <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" placeholder="Ton prénom" autocomplete="given-name">
+            <div class="field-err" id="err-prenom">Ce champ est requis.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Adresse email</label>
+            <input type="email" id="email" placeholder="ton@email.com" autocomplete="email">
+            <div class="field-err" id="err-email">Adresse email invalide.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Numéro WhatsApp</label>
+            <input type="tel" id="phone" placeholder="+237 6XX XXX XXX" autocomplete="tel">
+            <div class="field-err" id="err-phone">Ce champ est requis.</div>
+          </div>
+
+          <button class="btn-cta" onclick="inscrire()">
+            Je réserve ma place <span class="arrow">→</span>
+          </button>
+
+          <p class="form-note">
+            100% gratuit &nbsp;·&nbsp; <em>Aucune carte bancaire</em><br>
+            Le lien Zoom te sera partagé dans le groupe WhatsApp.
+          </p>
+
+          <div class="urgency-row">
+            <div class="dot-pulse"></div>
+            <div class="urgency-txt"><strong>Places limitées.</strong> Les inscriptions ferment quand la capacité est atteinte.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-grid -->
+  </div><!-- /wrap -->
+</div><!-- /page-inscription -->
+
+
+<!-- ════════════════════════════
+     PAGE 2 — CONFIRMATION
+════════════════════════════ -->
+<div id="page-confirmation" class="page">
+  <div class="conf-bg"></div>
+
+  <div class="conf-card">
+    <div class="check-ring">✓</div>
+
+    <h2>
+      Tu es inscrit(e) !
+      <span class="script-conf">Bienvenue</span>
+    </h2>
+
+    <p class="conf-sub">
+      Ta place est réservée. Rejoins maintenant le groupe WhatsApp pour recevoir le lien Zoom et toutes les informations avant le <strong style="color:var(--cream)">20 Mai à 19H</strong>.
+    </p>
+
+    <div class="recap-box">
+      <div class="recap-row">
+        <span class="r-icon">📅</span>
+        <span class="r-lbl">Date</span>
+        <span class="r-val">Mercredi 20 Mai 2026</span>
+      </div>
+      <div class="recap-row">
+        <span class="r-icon">🕖</span>
+        <span class="r-lbl">Heure</span>
+        <span class="r-val">19H00 GMT+1</span>
+      </div>
+      <div class="recap-row">
+        <span class="r-icon">💻</span>
+        <span class="r-lbl">Format</span>
+        <span class="r-val">Zoom (lien dans le groupe)</span>
+      </div>
+    </div>
+
+    <a href="https://chat.whatsapp.com/EzEhHBzTyIwAetwvK4Ji02" target="_blank" class="btn-wa">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Rejoindre le groupe WhatsApp
+    </a>
+
+    <p class="conf-note">
+      Le lien Zoom sera partagé <strong>exclusivement dans le groupe.</strong><br>
+      Ne rate pas ça.
+    </p>
+  </div>
+</div>
+
+
+<script>
+/* ── Validation + transition ── */
+function inscrire() {
+  let ok = true;
+
+  const prenom = document.getElementById('prenom');
+  const email  = document.getElementById('email');
+  const phone  = document.getElementById('phone');
+
+  // Reset
+  [prenom, email, phone].forEach(f => {
+    f.classList.remove('error');
+  });
+  ['err-prenom','err-email','err-phone'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+
+  if (!prenom.value.trim()) {
+    prenom.classList.add('error');
+    document.getElementById('err-prenom').style.display = 'block';
+    ok = false;
+  }
+
+  const emailRgx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRgx.test(email.value.trim())) {
+    email.classList.add('error');
+    document.getElementById('err-email').style.display = 'block';
+    ok = false;
+  }
+
+  if (!phone.value.trim()) {
+    phone.classList.add('error');
+    document.getElementById('err-phone').style.display = 'block';
+    ok = false;
+  }
+
+  if (!ok) return;
+
+  const btn = document.querySelector('.btn-cta');
+  btn.textContent = '✓ Inscription confirmée !';
+  btn.style.opacity = '0.75';
+  btn.style.cursor = 'default';
+  btn.onclick = null;
+
+  setTimeout(() => {
+    document.getElementById('page-inscription').classList.remove('active');
+    document.getElementById('page-confirmation').classList.add('active');
+    window.scrollTo(0, 0);
+  }, 700);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('page-inscription').classList.contains('active')) {
+    inscrire();
+  }
+});
+
+/* ── Module reveal on scroll ── */
+const mods = document.querySelectorAll('.mod');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en, i) => {
+    if (en.isIntersecting) {
+      en.target.style.animation = `fadeUp 0.45s ease ${i * 0.08}s both`;
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.1 });
+mods.forEach(m => io.observe(m));
+</script>
+
+</body>
+</html>
